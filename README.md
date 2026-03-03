@@ -46,3 +46,31 @@ The app connects to a **Django REST API** to support authentication, train detai
   Install pnpm:
   ```bash
   npm install -g pnpm
+  
+### 2) Install dependencies
+pnpm install
+
+### 3) Configure environment variables
+cp .env.example .env
+# Django backend base URL (must include /api)
+VUE_APP_DJANGO_BACKEND=http://127.0.0.1:8000/api
+
+# Optional (only if your backend requires these for a default login flow)
+VUE_APP_APP_USERNAME=<your_username>
+VUE_APP_APP_PASSWORD=<your_password>
+
+# Optional MQTT/WebSocket config (if used in your deployment)
+VUE_APP_MQTT_BROKER_IP=127.0.0.1
+VUE_APP_MQTT_BROKER_PORT=9001
+VUE_APP_WS_PROTOCOL=ws
+### Development
+pnpm serve
+
+### App will run at:
+http://localhost:8080
+
+### Bash build
+pnpm build
+
+### Lint
+pnpm lint
